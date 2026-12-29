@@ -46,15 +46,17 @@ Only the server or the person hosting the world installs it. Everyone else just 
 
 You need Horizon for Minecraft **26.4.1** (Nightly 2026-12-29 or newer).
 
-**From the launcher.** Once the mod is listed, open the launcher's **Mods** tab, search for *Shared Soul*, install it
-and press Play.
+1. Close the game and open the Horizon launcher's **Mods** page.
+2. Search for *Shared Soul* and install it.
+3. Choose **Build and play** and allow native mods when the launcher asks. The first build downloads Horizon's build
+   tools, so it takes a few minutes.
 
-**From a file.** Download `shared_soul-1.0.0.hmod` from
-[Releases](https://github.com/fenomp12/shared-soul/releases) and add it to your instance in the **Mods** tab.
+**Don't skip the build.** Shared Soul is a native mod, so it only runs in a game the launcher built with it. Copying
+the `.hmod` into `horizon-mods` does nothing. If you install it by hand, it goes in `horizon-native-mods`, and you
+still need to turn it on and build.
 
-The launcher compiles the mod for your game the first time and asks if you trust it, as it does for every native mod.
-It may also mention that the mod can add blocks and items. Horizon shows that line for every native mod; this one adds
-nothing to your world.
+The launcher may mention that the mod can add blocks and items. Horizon shows that line for every native mod; this one
+adds nothing to your world.
 
 Then host as you normally would: open your world to LAN and let your friends join. They don't need the mod.
 
