@@ -2,11 +2,16 @@
 
 <h1 align="center">Shared Soul</h1>
 
-<p align="center"><b>Multiple bodies. One soul.</b></p>
+<p align="center"><b>A co-op mod for Horizon where all players share the same health, hunger, inventory and more.</b><br>
+<i>Multiple bodies. One soul.</i></p>
 
-Shared Soul is a co-op survival mod for [Horizon](https://github.com/horizon-rust/horizon), the Rust version of
-Minecraft: Java Edition. Everyone in the world shares one life. If your friend falls into a ravine, you feel it. If
-they eat your last steak, you're both full. And if one of you dies, nobody walks away.
+Shared Soul is a mod for [Horizon](https://github.com/horizon-rust/horizon), the Rust version of Minecraft: Java
+Edition. It makes every player in the world share the same **health, hunger, inventory, armor, XP, status effects and
+Ender Chest**.
+
+If one player takes damage, everyone loses health. If one player picks up a diamond, it shows up in everyone's
+inventory. If one player eats, everyone gets the food. And if one player dies, everyone dies. You all still walk
+around, build and fight on your own.
 
 Only the server or the person hosting the world installs it. Everyone else just joins.
 
