@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable, 2026-12
+        with:
+          components: rustfmt, clippy
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - name: Install the mod tool of the pinned Horizon build
+        run: |
+          rev="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
+          cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$rev" cargo-horizon-mod
+
+      - name: Check against the pinned SDK
+        run: cargo horizon-mod check
+
+      - name: Format, lint and test
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - name: Build and check the package
+        run: python3 tools/release.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
