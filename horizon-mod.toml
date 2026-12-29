@@ -1,0 +1,15 @@
+id = "shared_soul"
+name = "Shared Soul"
+version = "1.0.0"
+description = "A cooperative survival experience where every player shares the same health, hunger, inventory, experience and fate. Survive together, or die together."
+authors = ["fenomp12"]
+api = "0.2"
+# Everything happens on the server or the world's host; joining players need nothing.
+side = "server"
+# Every native mod declares this one. Shared Soul adds no blocks, items or other content.
+capabilities = ["registries"]
+
+[native]
+game = "26.4.1"
+horizon = "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
