@@ -16,7 +16,8 @@ import sys
 import tomllib
 
 OWNER, OWNER_ID, REPO = 'fenomp12', 101055434, 'shared-soul'
-SUMMARY = 'Every player shares one health, hunger, inventory, experience and fate. Survive together, or die together.'
+SUMMARY = ('Co-op mod where all players share the same health, hunger, inventory, armor, XP, effects and Ender Chest. '
+           'If one dies, everyone dies.')
 CATEGORIES = ['game-mechanics']
 TAGS = ['co-op', 'multiplayer', 'survival', 'challenge', 'server-side']
 
@@ -59,14 +60,13 @@ def main():
     description = (ROOT / 'tools/catalog-description.md').read_text(encoding='utf-8').strip()
     write(DIST / 'SHA256SUMS', f'{sha256}  {file}')
     write(DIST / 'release-notes.md', f'''
-**Multiple bodies. One soul.** Every player shares the same health, hunger, inventory, experience and fate.
+Shared Soul is a co-op mod for Horizon that makes every player in the world share the same health, hunger, inventory, armor, XP, status effects and Ender Chest. If one player dies, everyone dies.
 
 {changes}
 
 ### Installing
 
-Add `{file}` to your instance in the Horizon launcher's **Mods** tab. Only the host or the server needs it. Requires
-Horizon for Minecraft {game}. Back up your world first: joining merges everyone's inventories.
+Add `{file}` to your instance in the Horizon launcher's **Mods** tab. Only the host or the server needs it. Requires Horizon for Minecraft {game}. Back up your world first: joining merges everyone's inventories.
 
 SHA-256: `{sha256}`
 ''')
