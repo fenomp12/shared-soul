@@ -429,8 +429,8 @@ fn a_renamed_item_stays_one_item() {
 fn a_full_inventory_drops_the_rest_once() {
     let mut server = Server::with(2);
     server.happens(1, |body, _| {
-        for slot in 0..MAIN_SLOTS - 1 {
-            body.items[slot] = Some(item(STONE, 64));
+        for slot in body.items.iter_mut().take(MAIN_SLOTS - 1) {
+            *slot = Some(item(STONE, 64));
         }
     });
     server.tick();
